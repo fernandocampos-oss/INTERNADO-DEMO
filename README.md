@@ -7,7 +7,7 @@ Esta demostración permite evaluar el módulo **Preparación del examen** con un
 Necesitas Git y Docker con el comando `docker compose` disponible. El puerto local 4200 debe estar libre.
 
 ```sh
-git clone https://github.com/fernandocampos-oss/INTERNADO-DEMO.git
+git clone --depth 1 https://github.com/fernandocampos-oss/INTERNADO-DEMO.git
 cd INTERNADO-DEMO
 docker compose up --build --wait
 ```
