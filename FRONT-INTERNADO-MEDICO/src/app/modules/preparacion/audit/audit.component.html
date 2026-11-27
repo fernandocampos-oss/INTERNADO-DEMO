@@ -1,0 +1,349 @@
+<div class="prep-audit-container">
+    <div class="prep-audit-copy-toast" *ngIf="copyToast" role="status" aria-live="polite">{{copyToast}}</div>
+    <!-- Header Hero -->
+    <div class="prep-hero-header">
+        <div class="prep-hero-info">
+            <h2 class="prep-hero-title">
+                <i class="pi pi-shield" style="margin-right: 0.5rem; color: #0077c8;"></i>
+                {{title}}
+            </h2>
+            <p class="prep-hero-subtitle">
+                Registro inmutable, seguro y de solo lectura de todos los eventos del sistema de preparación de examen.
+            </p>
+        </div>
+        <div class="prep-hero-actions">
+            <button
+                type="button"
+                class="prep-btn prep-btn-success"
+                [disabled]="exporting || loading"
+                (click)="exportXlsx()"
+                title="Descargar hasta 5,000 registros en formato Excel XLSX"
+            >
+                <i class="pi pi-file-excel" [ngClass]="{'pi-spin pi-spinner': exporting}"></i>
+                <span>{{exporting ? 'Exportando...' : 'Exportar XLSX'}}</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Feedback Notices & Alerts -->
+    <div class="prep-alert prep-alert-info" *ngIf="notice" role="status">
+        <i class="pi pi-info-circle"></i>
+        <span>{{notice}}</span>
+        <button type="button" class="prep-alert-close" (click)="notice = null" aria-label="Cerrar"><i class="pi pi-times"></i></button>
+    </div>
+
+    <div class="prep-alert prep-alert-danger" *ngIf="error" role="alert">
+        <i class="pi pi-exclamation-triangle"></i>
+        <span>{{error}}</span>
+        <button type="button" class="prep-alert-close" (click)="error = null" aria-label="Cerrar"><i class="pi pi-times"></i></button>
+    </div>
+
+    <!-- Filter Card -->
+    <div class="prep-card prep-filter-card">
+        <div class="prep-card-header">
+            <h3 class="prep-card-title"><i class="pi pi-filter"></i> Filtros de Auditoría</h3>
+            <span class="prep-badge-notice">Rango predeterminado: últimos 30 días</span>
+        </div>
+
+        <form (ngSubmit)="search()" class="prep-filter-form">
+            <div class="prep-filter-grid prep-audit-filter-grid">
+                <!-- Rango de Fechas -->
+                <div class="prep-filter-group">
+                    <label for="filterDesde">Desde</label>
+                    <input
+                        id="filterDesde"
+                        name="filterDesde"
+                        type="datetime-local"
+                        [(ngModel)]="filterDesde"
+                        class="prep-input"
+                    />
+                </div>
+
+                <div class="prep-filter-group">
+                    <label for="filterHasta">Hasta</label>
+                    <input
+                        id="filterHasta"
+                        name="filterHasta"
+                        type="datetime-local"
+                        [(ngModel)]="filterHasta"
+                        class="prep-input"
+                    />
+                </div>
+
+                <!-- Acción -->
+                <div class="prep-filter-group">
+                    <label for="filterAccion">Acción</label>
+                    <select id="filterAccion" name="filterAccion" [(ngModel)]="filterAccion" class="prep-select">
+                        <option value="">-- Todas las acciones --</option>
+                        <option *ngFor="let acc of availableActions" [value]="acc">{{actionLabel(acc)}} — {{acc}}</option>
+                    </select>
+                </div>
+
+                <!-- Rol -->
+                <div class="prep-filter-group">
+                    <label for="filterRol">Rol de Actor</label>
+                    <select id="filterRol" name="filterRol" [(ngModel)]="filterRol" class="prep-select">
+                        <option value="">-- Todos los roles --</option>
+                        <option *ngFor="let r of roles" [value]="r">{{r}}</option>
+                    </select>
+                </div>
+
+                <!-- Resultado -->
+                <div class="prep-filter-group">
+                    <label for="filterResultado">Resultado</label>
+                    <select id="filterResultado" name="filterResultado" [(ngModel)]="filterResultado" class="prep-select">
+                        <option value="">-- Todos --</option>
+                        <option *ngFor="let res of outcomes" [value]="res">{{resultLabels[res]}}</option>
+                    </select>
+                </div>
+
+            </div>
+            <h4 class="prep-audit-technical-title">Identificadores técnicos</h4>
+            <div class="prep-filter-grid prep-audit-technical-filters">
+                <!-- Proceso ID -->
+                <div class="prep-filter-group">
+                    <label for="filterProcesoId">ID de Proceso</label>
+                    <input
+                        id="filterProcesoId"
+                        name="filterProcesoId"
+                        type="text"
+                        placeholder="UUID del proceso (opcional)"
+                        [(ngModel)]="filterProcesoId"
+                        class="prep-input"
+                    />
+                </div>
+
+                <!-- Actor UUID -->
+                <div class="prep-filter-group">
+                    <label for="filterActorId">Actor (UUID)</label>
+                    <input
+                        id="filterActorId"
+                        name="filterActorId"
+                        type="text"
+                        placeholder="UUID del usuario"
+                        [(ngModel)]="filterActorId"
+                        class="prep-input"
+                    />
+                </div>
+
+                <!-- Request ID Correlation -->
+                <div class="prep-filter-group">
+                    <label for="filterRequestId">Request ID</label>
+                    <input
+                        id="filterRequestId"
+                        name="filterRequestId"
+                        type="text"
+                        placeholder="UUID para correlación técnica"
+                        [(ngModel)]="filterRequestId"
+                        class="prep-input monospace"
+                    />
+                </div>
+            </div>
+
+            <div class="prep-filter-actions">
+                <button type="submit" class="prep-btn prep-btn-primary" [disabled]="loading">
+                    <i class="pi pi-search" [ngClass]="{'pi-spin pi-spinner': loading}"></i>
+                    <span>Buscar</span>
+                </button>
+                <button type="button" class="prep-btn prep-btn-outline" (click)="resetDateRangeTo30Days(); search()" [disabled]="loading">
+                    <i class="pi pi-calendar"></i>
+                    <span>Últimos 30 días</span>
+                </button>
+                <button type="button" class="prep-btn prep-btn-ghost" (click)="clearFilters()" [disabled]="loading">
+                    <i class="pi pi-filter-slash"></i>
+                    <span>Limpiar filtros</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Data Table Container -->
+    <div class="prep-card prep-table-card">
+        <div class="prep-table-header">
+            <span class="prep-table-count" *ngIf="!loading && searchSucceeded">
+                <strong>{{events.length}}</strong> {{events.length === 1 ? 'evento cargado' : 'eventos cargados'}}
+            </span>
+            <span class="prep-table-count" *ngIf="loading">
+                <i class="pi pi-spin pi-spinner"></i> Consultando registros...
+            </span>
+        </div>
+
+        <div class="prep-table-wrapper prep-audit-table-scroll" tabindex="0" role="region" aria-label="Eventos de auditoría; tabla con desplazamiento horizontal">
+            <table class="prep-table prep-audit-table" aria-label="Tabla de eventos de auditoría">
+                <colgroup><col class="audit-col-date"><col class="audit-col-action"><col class="audit-col-actor"><col class="audit-col-object"><col class="audit-col-result"><col class="audit-col-request"><col class="audit-col-detail"></colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha y Hora</th>
+                        <th scope="col">Acción</th>
+                        <th scope="col">Actor</th>
+                        <th scope="col">Objeto</th>
+                        <th scope="col">Resultado</th>
+                        <th scope="col">Request ID</th>
+                        <th scope="col">Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let ev of events; trackBy: trackEvent">
+                        <!-- Fecha y Hora -->
+                        <td class="cell-timestamp">
+                            <span class="date-main">{{ev.ocurridoAt | date:'dd/MM/yyyy'}}<small class="prep-audit-secondary">{{ev.ocurridoAt | date:'HH:mm:ss'}}</small></span>
+                        </td>
+
+                        <!-- Acción -->
+                        <td>
+                            <strong class="prep-audit-action-label">{{actionLabel(ev.accion)}}</strong>
+                            <code class="prep-audit-secondary" [title]="ev.accion">{{ev.accion}}</code>
+                        </td>
+
+                        <!-- Actor -->
+                        <td>
+                            <div class="actor-cell">
+                                <span class="actor-name" *ngIf="ev.actorNombre">{{ev.actorNombre}}</span>
+                                <span class="actor-dni" *ngIf="ev.actorDni">DNI: {{ev.actorDni}}</span>
+                                <span class="actor-role-badge" *ngIf="ev.rolSnapshot">{{ev.rolSnapshot}}</span>
+                                <span class="actor-none" *ngIf="!ev.actorNombre && !ev.rolSnapshot">Sistema / Anónimo</span>
+                            </div>
+                        </td>
+
+                        <!-- Objeto -->
+                        <td>
+                            <div class="object-cell">
+                                <span class="object-type">{{objectLabel(ev.objetoTipo)}}</span>
+                                <code class="prep-audit-secondary">{{ev.objetoTipo}}</code>
+                                <span class="object-id" *ngIf="ev.objetoId" title="{{ev.objetoId}}">
+                                    {{ev.objetoId.length > 8 ? (ev.objetoId | slice:0:8) + '...' : ev.objetoId}}
+                                </span>
+                                <button *ngIf="ev.objetoId" type="button" class="prep-icon-btn" title="Copiar ID de objeto" aria-label="Copiar ID de objeto" (click)="copyToClipboard(ev.objetoId, ev.id + '-object', 'ID de objeto')"><i class="pi pi-copy" aria-hidden="true"></i></button>
+                            </div>
+                        </td>
+
+                        <!-- Resultado -->
+                        <td>
+                            <span
+                                class="prep-badge"
+                                [title]="ev.resultado" [ngClass]="ev.resultado === 'SUCCESS' ? 'prep-badge-success' : ev.resultado === 'DENIED' ? 'prep-badge-warning' : 'prep-badge-danger'"
+                            >
+                                <i class="pi" [ngClass]="ev.resultado === 'SUCCESS' ? 'pi-check' : 'pi-times'"></i>
+                                {{resultLabels[ev.resultado]}}
+                            </span>
+                        </td>
+
+                        <!-- Request ID -->
+                        <td>
+                            <div class="request-id-cell" *ngIf="ev.requestId">
+                                <code class="request-id-short" title="{{ev.requestId}}">
+                                    {{ev.requestId | slice:0:8}}...
+                                </code>
+                                <button
+                                    type="button"
+                                    class="prep-icon-btn"
+                                    (click)="copyToClipboard(ev.requestId, ev.id)"
+                                    title="Copiar Request ID completo para correlación"
+                                    aria-label="Copiar Request ID"
+                                >
+                                    <i class="pi" [ngClass]="copiedId === ev.id ? 'pi-check text-success' : 'pi-copy'"></i>
+                                </button>
+                                <span class="copy-tooltip" *ngIf="copiedId === ev.id">¡Copiado!</span>
+                            </div>
+                            <span class="text-muted" *ngIf="!ev.requestId">-</span>
+                        </td>
+
+                        <!-- Detalle / Acciones -->
+                        <td style="text-align: center;">
+                            <button
+                                type="button"
+                                class="prep-btn prep-btn-sm prep-btn-outline"
+                                (click)="openDetail(ev)"
+                                title="Ver detalles y metadata técnica"
+                            >
+                                <i class="pi pi-eye"></i>
+                                <span>Ver detalle</span>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <!-- Estado Vacío -->
+                    <tr *ngIf="!loading && searchSucceeded && !error && events.length === 0">
+                        <td colspan="7" class="prep-table-empty">
+                            <div class="empty-state">
+                                <i class="pi pi-inbox"></i>
+                                <p>No se encontraron eventos de auditoría con los criterios seleccionados.</p>
+
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cargar más (Keyset Pagination) -->
+        <div class="prep-table-footer" *ngIf="hasMore && !loading">
+            <button
+                type="button"
+                class="prep-btn prep-btn-outline prep-btn-loadmore"
+                [disabled]="loadingMore"
+                (click)="loadMore()"
+            >
+                <i class="pi" [ngClass]="loadingMore ? 'pi-spin pi-spinner' : 'pi-angle-down'"></i>
+                <span>{{loadingMore ? 'Cargando registros...' : 'Cargar más registros'}}</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de Detalle de Auditoría -->
+    <div class="prep-modal-backdrop" *ngIf="showModal && selectedEvent" (click)="closeModal()">
+        <div class="prep-modal-dialog prep-audit-detail-dialog" #auditDialog (keydown)="onDialogKeydown($event)" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+            <div class="modal-header">
+                <h3 id="auditModalTitle">
+                    <i class="pi pi-shield" style="margin-right: 0.5rem; color: #0077c8;"></i>
+                    Detalle del Evento de Auditoría
+                </h3>
+                <button type="button" class="modal-close-btn" (click)="closeModal()" aria-label="Cerrar modal">
+                    <i class="pi pi-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <section aria-labelledby="auditSummaryTitle">
+                    <h4 id="auditSummaryTitle">Resumen del evento</h4>
+                    <dl class="prep-audit-detail-grid">
+                        <div><dt>Qué ocurrió</dt><dd>{{actionLabel(selectedEvent.accion)}}</dd></div>
+                        <div><dt>Quién</dt><dd>{{selectedEvent.actorNombre || 'Nombre no registrado'}}<small class="prep-audit-secondary" *ngIf="selectedEvent.actorDni">DNI: {{selectedEvent.actorDni}}</small></dd></div>
+                        <div><dt>Rol</dt><dd>{{selectedEvent.rolSnapshot}}</dd></div>
+                        <div><dt>Cuándo</dt><dd>{{selectedEvent.ocurridoAt | date:'dd/MM/yyyy HH:mm:ss'}}</dd></div>
+                        <div><dt>Resultado</dt><dd><span class="prep-badge" [title]="selectedEvent.resultado" [ngClass]="selectedEvent.resultado === 'SUCCESS' ? 'prep-badge-success' : selectedEvent.resultado === 'DENIED' ? 'prep-badge-warning' : 'prep-badge-danger'">{{resultLabels[selectedEvent.resultado]}}</span></dd></div>
+                        <div><dt>Objeto afectado</dt><dd>{{objectLabel(selectedEvent.objetoTipo)}}</dd></div>
+                        <div *ngIf="selectedEvent.procesoId"><dt>Proceso relacionado</dt><dd><code>{{selectedEvent.procesoId}}</code></dd></div>
+                    </dl>
+                </section>
+                <section class="modal-detail-section" aria-labelledby="auditTechnicalTitle">
+                    <h4 id="auditTechnicalTitle">Información técnica</h4>
+                    <dl class="prep-audit-detail-grid">
+                        <div *ngFor="let field of technicalFields">
+                            <dt>{{field.label}}</dt>
+                            <dd><code>{{field.value}}</code><button *ngIf="field.copy" type="button" class="prep-icon-btn" [title]="'Copiar ' + field.label" [attr.aria-label]="'Copiar ' + field.label" (click)="copyToClipboard(field.value, field.label, field.label)"><i class="pi pi-copy" aria-hidden="true"></i></button></dd>
+                        </div>
+                    </dl>
+                </section>
+                <section class="modal-detail-section" aria-labelledby="auditDataTitle">
+                    <h4 id="auditDataTitle">Datos adicionales</h4>
+                    <p *ngIf="additionalFields.length === 0">Sin datos adicionales.</p>
+                    <dl class="prep-audit-detail-grid">
+                        <div *ngFor="let field of additionalFields"><dt>{{field.key}}</dt><dd class="prep-audit-data-value">{{field.value}}</dd></div>
+                    </dl>
+                    <details>
+                        <summary>Ver JSON completo</summary>
+                        <button type="button" class="prep-icon-btn" title="Copiar JSON completo" aria-label="Copiar JSON completo" (click)="copyToClipboard(rawMetadata, 'metadata', 'JSON')"><i class="pi pi-copy" aria-hidden="true"></i></button>
+                        <pre class="prep-audit-json" tabindex="0" aria-label="JSON completo">{{rawMetadata}}</pre>
+                    </details>
+                </section>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="prep-btn prep-btn-outline" (click)="closeModal()">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

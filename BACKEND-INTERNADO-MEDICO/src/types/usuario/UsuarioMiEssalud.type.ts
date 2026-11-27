@@ -1,0 +1,24 @@
+export type UsuarioMiEssalud = {
+  id_usuario: string;
+  numero_documento: string;
+  codigo_planilla: string;
+  nombres: string;
+  apellidos: string;
+  fecha_nacimiento: Date;
+  numero_celular: string;
+  correo: string;
+  es_activo: boolean;
+  password: string;
+  fecha_creacion: Date;
+  fecha_modificacion: Date;
+  usuario_modificacion: number;
+  id_estado_usuario: string;
+  id_rol: number;
+  regimen: string;
+  cargo: string;
+  fecha_ingreso: string;
+  cod_red: string;
+  cod_unidad: string;
+  sexo: string;
+  id_rol_adicional: null;
+};

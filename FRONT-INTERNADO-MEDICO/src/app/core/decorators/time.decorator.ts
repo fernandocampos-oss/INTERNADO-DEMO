@@ -1,0 +1,25 @@
+import * as util from 'util';
+
+export function time(target: any, propertyKey: string, descriptor: PropertyDescriptor): any {
+    const originalMethod = descriptor.value;
+    const name = target && target.constructor && target.constructor.name ? `${target.constructor.name}.${propertyKey}` : propertyKey;
+
+    if (util.types.isAsyncFunction(originalMethod)) {
+        descriptor.value = async function (...args: any): Promise<any> {
+            const start = performance.now();
+            const result = await originalMethod.apply(this, args);
+            const end = performance.now();
+            console.log(`Call to ${name} took ${(end - start).toFixed(2)} milliseconds.`);
+            return result;
+        }
+    } else {
+        descriptor.value = function (...args: any[]) {
+            const start = performance.now();
+            const result = originalMethod.apply(this, args);
+            const end = performance.now();
+            console.log(`Call to ${name} took ${(end - start).toFixed(2)} milliseconds.`);
+            return result;
+        };
+    }
+    return descriptor;
+}

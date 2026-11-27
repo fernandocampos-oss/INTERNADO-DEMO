@@ -1,0 +1,14 @@
+@import "src/assets/base/colors";
+
+$colorKeyPadTitle: #fff;
+
+$colorKeyPad: $gaPrimaryColorGradient;
+$colorKeyPadActive: $gaPrimaryColorGradientActive;
+
+$colorKeyPadRemove: $gaDangerColorGradient;
+$colorKeyPadRemoveActive: $gaDangerColorGradientActive;
+
+$colorKeyPadContinue: $gaSuccessColorGradient;
+$colorKeyPadContinueActive: $gaSuccessColorGradientActive;
+
+$colorKeyPadDisabled: $gaDisabledColor;

@@ -1,0 +1,129 @@
+<div class="home-background">
+    <form autocomplete="off" [formGroup]="form" (ngSubmit)="onLogin()">
+        <div
+            class="px-5 min-h-screen flex justify-content-center align-items-center"
+        >
+            <div
+                class="ga-login border-1 surface-border surface-card border-round-3xl z-1 shadow-4 text-center"
+            >
+                <div class="mb-4">
+                    <img
+                        class="app-logo-normal py-4 mb-4"
+                        src="assets/images/logo/essalud_blue.png"
+                        alt="ESSALUD"
+                    />
+                    <div
+                        class="text-5xl login-text-title mb-2 ga-primary-color"
+                    >
+                        SISTEMA DE GESTIÓN <br />INTERNADO MÉDICO
+                    </div>
+                    <span class="login-text-regular"
+                        >Por favor ingrese sus datos:</span
+                    >
+                </div>
+                <div class="flex flex-column">
+                    <span class="p-input-icon-left w-full mb-4">
+                        <i class="pi pi-envelope"></i>
+                        <input
+                            id="username"
+                            type="text"
+                            pInputText
+                            class="w-full md:w-35rem"
+                            placeholder="Documento de Identidad"
+                            [disableControl]="isLoading"
+                            formControlName="username"
+                        />
+                    </span>
+                    <span class="p-input-icon-left w-full mb-4">
+                        <i class="pi pi-lock"></i>
+                        <input
+                            id="password"
+                            type="password"
+                            pInputText
+                            class="w-full md:w-35rem"
+                            placeholder="Contraseña"
+                            [disableControl]="isLoading"
+                            formControlName="password"
+                        />
+                    </span>
+
+                    <!-- POLITICA DE PRIVACIDAD / COMPROMISO DE CONFIDENCIALIDAD -->
+                    <div class="mb-3 w-full">
+                        <div class="flex align-items-center">
+                            <p-checkbox
+                                formControlName="politicaPrivacidad"
+                                value="true"
+                                inputId="ny"
+                            ></p-checkbox>
+                            <label for="ny" class="ml-2 cursor-pointer texto-acepto m-0">
+                                Acepto el Compromiso de Confidencialidad
+                            </label>
+                        </div>
+                        <div *ngIf="!checkedPolitica" class="error-message">
+                            Para continuar, acepte el Compromiso de
+                            Confidencialidad.
+                        </div>
+                    </div>
+
+                    <!--FIN-->
+                    <div class="mb-2 flex flex-wrap gap-3">
+                        <!-- <a class="text-900 cursor-pointer hover:text-primary cursor-pointer ml-auto transition-colors transition-duration-300">¿Olvidaste tu contraseña?</a> -->
+                    </div>
+                    <button
+                        [disabled]="form.invalid || btnEstadoLogin"
+                        pButton
+                        pRipple
+                        label="Ingresar"
+                        class="login-button w-full"
+                        [loading]="isLoading"
+                        type="submit"
+                    ></button>
+
+                    <br />
+                    <!-- <div>¿Eres nuevo?&nbsp;&nbsp;<a class="text-900 cursor-pointer hover:text-primary cursor-pointer ml-auto transition-colors transition-duration-300">Regístrate</a></div> -->
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<p-dialog
+    header=" &nbsp; &nbsp; COMPROMISO DE CONFIDENCIALIDAD"
+    [(visible)]="visible"
+    [modal]="true"
+    [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
+    [style]="{ width: '50vw' }"
+    [draggable]="false"
+    [resizable]="false"
+>
+    <p class="m-3" style="text-align: justify">
+        La Comisión Ad Hoc, conformada mediante Resolución de Gerencia Central
+        N° 1422-GG-GCGP-ESSALUD-2022, es la encargada de la Elaboración de la
+        Prueba de Conocimiento del Proceso de Selección del Programa de
+        Internado Médico ESSALUD 2027.
+    </p>
+    <p class="m-3" style="text-align: justify">
+        Asimismo, en calidad de miembro integrante del proceso para la
+        Elaboración de la Prueba de Conocimiento del Proceso de Selección del
+        Programa de Internado Medico Essalud 2027, me comprometo a mantener la
+        confidencialidad de la información obtenida en el proceso de Elaboración
+        de la Prueba Escrita, desde su inicio hasta la etapa de adjudicación de
+        las vacantes.
+    </p>
+    <p class="m-3" style="text-align: justify">
+        Por lo cual,
+        <b
+            >Acepto el presente Compromiso de Confidencialidad en señal de
+            Conformidad.</b
+        >
+    </p>
+    <div class="btn-bottom-dialog">
+        <button
+            pButton
+            pRipple
+            label="Aceptar"
+            class="p-button-primary"
+            (click)="visible = false"
+        ></button>
+    </div>
+</p-dialog>
+<app-spinner [blocked]="isBlocking"></app-spinner>

@@ -1,0 +1,109 @@
+.espacio-entre-elementos {
+    margin-left: 10px; /* Ajusta el valor según el espacio deseado */
+}
+
+.mensaje-error {
+    color: darkred;
+}
+
+/* Estilo para ocultar la viñeta de las casillas de verificación */
+input[type="checkbox"] {
+    display: none;
+}
+
+/* Estilo para las casillas de verificación personalizadas */
+input[type="checkbox"] + label {
+    position: relative;
+    align-items: center;
+    padding-left: 30px; /* Espacio para el círculo */
+    cursor: pointer;
+}
+
+input[type="checkbox"] + label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 12px; /* Diámetro del círculo */
+    height: 12px; /* Diámetro del círculo */
+    border: 1px solid #007bff; /* Borde del círculo */
+    border-radius: 50%; /* Forma del círculo */
+    background-color: white; /* Fondo del círculo */
+}
+
+input[type="checkbox"]:checked + label::before {
+    background-color: #007bff; /* Cambiar el color del fondo cuando está seleccionado */
+}
+
+.div-select {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+        gap: 0.5rem;
+    }
+}
+.div-checkBoxPregunta {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+
+    @media (max-width: 768px) {
+        font-size: 1rem;
+        margin-bottom: 0.85rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+    }
+}
+@import "src/assets/base/breakpoints";
+
+.span-preg-selec {
+    align-items: center;
+    display: flex;
+    font-size: 1.3rem;
+    color: #0c4eb5;
+
+    @media (max-width: 768px) {
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 1rem;
+    }
+
+    @include xxxl {
+        font-size: 1.5rem;
+    }
+
+    @include fk {
+        font-size: 1.75rem;
+    }
+
+    @include ultra {
+        font-size: 2rem;
+    }
+
+    @include huge {
+        font-size: 2.5rem;
+    }
+}
+.span-info-mensaje {
+    display: block;
+    font-size: 1rem;
+
+    @media (max-width: 768px) {
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.9rem;
+    }
+}

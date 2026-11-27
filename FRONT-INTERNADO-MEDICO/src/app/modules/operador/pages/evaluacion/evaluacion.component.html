@@ -1,0 +1,98 @@
+<!-- inicio sistema -->
+<p-card header="Médico - {{ usuarioNombre }} ">
+    <!-- <button (click)="resetearPreguntas()">Reset</button> -->
+    <p-tabView
+        [(activeIndex)]="activeIndex"
+        (activeIndexChange)="indexChange($event)"
+    >
+        <p-tabPanel
+            *ngFor="let especialidad of especialidadesMedico"
+            [header]="especialidad.descripcion"
+            [disabled]="true"
+        >
+            <div *ngIf="mostrarMensajeInfo">
+                <span
+                    *ngFor="let infoMensaje of infoMensajes"
+                    class="span-info-mensaje"
+                >
+                    - {{ infoMensaje }}
+                </span>
+            </div>
+            <div class="div-select">
+                <p-treeSelect
+                    containerStyleClass="w-full"
+                    [(ngModel)]="selectedUniversidad"
+                    [options]="universidades"
+                    placeholder="Seleccionar universidad"
+                    (ngModelChange)="univSelected($event)"
+                    appendTo="body"
+                    [scrollHeight]="'400px'"
+                ></p-treeSelect>
+                <span class="span-preg-selec"
+                    >Preguntas restantes que puede seleccionar:
+                    {{
+                        cantidadPreguntasLimite - cantidadPreguntasSeleccionadas
+                    }}
+                </span>
+                <button
+                    pButton
+                    pRipple
+                    label="Guardar {{
+                        activeIndex < especialidadesMedico.length - 1
+                            ? 'y Seguir'
+                            : 'y Salir'
+                    }}"
+                    class="p-button-success"
+                    (click)="guardarPreguntas()"
+                    [disabled]="btnGuardarDsb"
+                ></button>
+                <!-- <button
+                    pButton
+                    pRipple
+                    label="Guardar {{
+                        activeIndex < especialidadesMedico.length - 1
+                            ? 'y Seguir'
+                            : 'y Salir'
+                    }}"
+                    class="p-button-success"
+                    (click)="guardarPreguntas()"
+                    [disabled]="
+                        cantidadPreguntasLimite -
+                            cantidadPreguntasSeleccionadas ===
+                        0
+                            ? false
+                            : true
+                    "
+                ></button> -->
+            </div>
+
+            <div style="margin-top: 1rem">
+                <div
+                    *ngFor="let datoPorNroPregunta of datosPorNroPreguntas"
+                    class="div-checkBoxPregunta"
+                >
+                    <p-checkbox
+                        name="groupname"
+                        value="{{ datoPorNroPregunta.idPregunta }}"
+                        label="{{ datoPorNroPregunta.pregunta }}"
+                        [(ngModel)]="selectedValues"
+                        (ngModelChange)="valuePreguntaSelected($event)"
+                        (onChange)="changePreguntaSelected($event)"
+                        [disabled]="datoPorNroPregunta.estadoCheck"
+                    ></p-checkbox>
+                </div>
+            </div>
+            <!-- <div *ngIf="activeIndex < especialidadesMedico.length - 1">
+                <p-button
+                    (click)="nextTab()"
+                    styleClass="p-button-text"
+                    label="Seguir"
+                ></p-button>
+            </div> -->
+        </p-tabPanel>
+    </p-tabView>
+</p-card>
+
+<br />
+
+<app-spinner [blocked]="isBlocking"></app-spinner>

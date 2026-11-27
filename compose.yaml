@@ -1,0 +1,66 @@
+name: internado-demo
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: internado_demo_dev
+      POSTGRES_USER: internado_demo
+      POSTGRES_PASSWORD: internado-solo-demo
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./demo/init-db.sql:/docker-entrypoint-initdb.d/01-demo.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "internado_demo", "-d", "internado_demo_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: ./BACKEND-INTERNADO-MEDICO
+      dockerfile: Dockerfile.demo
+    environment:
+      NODE_ENV: development
+      PREPARACION_HOST: 0.0.0.0
+      PREPARACION_PORT: "3000"
+      PREPARACION_DB_HOST: db
+      PREPARACION_DB_PORT: "5432"
+      PREPARACION_DB_NAME: internado_demo_dev
+      PREPARACION_DB_USER: internado_demo
+      PREPARACION_DB_PASSWORD: internado-solo-demo
+      PREPARACION_DB_SCHEMA: preparacion
+      PREPARACION_DB_EXPECTED_HOST: db
+      PREPARACION_DB_EXPECTED_PORT: "5432"
+      PREPARACION_DB_EXPECTED_NAME: internado_demo_dev
+      PREPARACION_DB_EXPECTED_USER: internado_demo
+      PREPARACION_DB_EXPECTED_SCHEMA: preparacion
+      PREPARACION_DB_ALLOW_MIGRATIONS: "true"
+      PREPARACION_AUTH_ORIGINS: http://localhost:4200,http://127.0.0.1:4200
+      PREPARACION_CRYPTO_KEY: internado-clave-ficticia-solo-demo
+      PREPARACION_REQUIRE_CRYPTO: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/preparacion/v1/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  frontend:
+    build:
+      context: ./FRONT-INTERNADO-MEDICO
+      dockerfile: Dockerfile.demo
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/preparacion/v1/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  postgres:

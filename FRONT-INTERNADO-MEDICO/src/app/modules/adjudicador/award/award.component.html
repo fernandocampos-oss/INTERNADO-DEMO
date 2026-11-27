@@ -1,0 +1,184 @@
+<div class="div-select" *ngIf="rol==='1'">
+    <p-treeSelect
+        containerStyleClass="w-full"
+        [(ngModel)]="selectedSede"
+        [options]="sedes"
+        placeholder="Seleccionar especialidad"
+        (onNodeSelect)="getVacants()"
+        appendTo="body"
+        [scrollHeight]="'400px'"
+    ></p-treeSelect>
+    <label
+        for="upload-file-approved"
+        [style.cursor]="'pointer'"
+        class="label-button">
+        <input
+            type="file"
+            id="upload-file-approved"
+            [style.display]="'none'"
+            (change)="onUploadApproved($event)"
+            accept=".xlsx"/>
+        SUBIR EXCEL DE ALUMNOS
+    </label>
+    <p-button label="Guardar Importación" icon="pi pi-save" styleClass="p-button-outlined"
+              (click)="saveImportExcel()" [hidden]="!activeButtonImport"></p-button>
+</div>
+<p-divider></p-divider>
+<div class="tables-grid">
+    <div class="table-left">
+        <p-table
+            [value]="resContenidoExcelDataApproveds"
+            [paginator]="false"
+            [rows]="6"
+            [showCurrentPageReport]="true"
+            [tableStyle]="{ 'min-width': '8rem'}"
+            scrollHeight="1000px"
+            [scrollable]="true"
+            [responsiveLayout]="'scroll'">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>OMG</th>
+                    <th>DNI</th>
+                    <th>Nombre</th>
+                    <th>Universidad</th>
+                    <th>Puntaje</th>
+                    <th>Adjudicar</th>
+                    <th>Desistir</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-dataExcel>
+                <tr>
+                    <td>{{ dataExcel.orden }}</td>
+                    <td>{{ dataExcel.dni }}</td>
+                    <td>{{ dataExcel.nombre }}</td>
+                    <td>{{ dataExcel.universidad }}</td>
+                    <td>{{ dataExcel.puntaje }}</td>
+                    <td>
+                        <div class="campo-formulario">
+                            <select [disabled]="dataExcel.idIpress"
+                                    [(ngModel)]="dataExcel.idIpress"
+                                    (ngModelChange)="adjudicar(dataExcel)" *ngIf="dataExcel.idIpress">
+                                <option> Seleccione para adjudicar
+                                </option>
+                                <option *ngFor="let l of vacantsData" [value]="l.idIpress">
+                                    {{l.ipress}}
+                                </option>
+                            </select>
+                            <select
+                                [disabled]="!dataExcel.estado"
+                                [(ngModel)]="dataExcel.idIpress"
+                                (ngModelChange)="adjudicar(dataExcel)" *ngIf="!dataExcel.idIpress">
+                                <option *ngFor="let l of vacantsDataSelects" [value]="l.idIpress">
+                                    {{l.ipress}}
+                                </option>
+                            </select>
+                        </div>
+                    </td>
+                    <td>
+                        <!-- Botones cuando NO está adjudicado -->
+                        <div *ngIf="dataExcel.estado && !dataExcel.idIpress" style="display: flex; flex-direction: column; gap: 10px;">
+                            <p-button label="Desistir" styleClass="p-button-outlined"
+                                      (click)="desistir(dataExcel)"></p-button>
+                            <p-button label="Ausente" styleClass="p-button-outlined p-button-warning"
+                                      (click)="marcarAusente(dataExcel)"></p-button>
+                        </div>
+
+                        <!-- Botón Renunciar cuando SÍ está adjudicado (ROJO) -->
+                        <p-button label="Renunciar" styleClass="p-button-outlined p-button-danger"
+                                  (click)="desistirAdjudicado(dataExcel)"
+                                  *ngIf="dataExcel.estado && dataExcel.idIpress"></p-button>
+
+                        <!-- Botón Desistido cuando desistió (sin haber sido adjudicado) -->
+                        <p-button label="Desistido" styleClass="p-button-outlined"
+                                  [disabled]="true"
+                                  *ngIf="!dataExcel.estado && !dataExcel.renuncio && !dataExcel.ausente"></p-button>
+
+                        <!-- Botón Ausente cuando marcó ausente -->
+                        <p-button label="Ausente" styleClass="p-button-outlined p-button-warning"
+                                  [disabled]="true"
+                                  *ngIf="!dataExcel.estado && !dataExcel.renuncio && dataExcel.ausente"></p-button>
+
+                        <!-- Botones cuando renunció (después de haber sido adjudicado) -->
+                        <div *ngIf="!dataExcel.estado && dataExcel.renuncio" style="display: flex; flex-direction: column; gap: 10px;">
+                            <p-button label="Renunció" styleClass="p-button-outlined p-button-danger"
+                                      [disabled]="true"></p-button>
+                            <p-button label="Reasignar" styleClass="p-button-outlined p-button-success"
+                                      (click)="reasignar(dataExcel)"></p-button>
+                        </div>
+
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="paginatorleft">
+                <p-button
+                    type="button"
+                    icon="pi pi-plus"
+                    styleClass="p-button-text"
+                ></p-button>
+            </ng-template>
+            <ng-template pTemplate="paginatorright">
+                <p-button
+                    type="button"
+                    icon="pi pi-cloud"
+                    styleClass="p-button-text"
+                ></p-button>
+            </ng-template>
+        </p-table>
+    </div>
+    <div class="table-right">
+        <p-table
+            [value]="vacantsData"
+            [paginator]="false"
+            [rows]="6"
+            [showCurrentPageReport]="true"
+            [tableStyle]="{ 'min-width': '10rem'}"
+            scrollHeight="1000px"
+            [scrollable]="true"
+            [responsiveLayout]="'scroll'">
+            <ng-template pTemplate="header">
+                <tr> <th>Red</th>
+                    <th>Nivel</th>
+                    <th>Ipress</th>
+                    <th>Total</th>
+                    <th>Asignado</th>
+                    <th>Libre</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+                <tr [ngClass]="{'sin-vacantes': data.libre === 0}">
+                    <td>{{ data.red }}</td>
+                    <td>{{ data.nivel }}</td>
+                    <td>{{ data.ipress }}</td>
+                    <td>{{ data.cantidad }}</td>
+                    <td>{{ data.asignado }}</td>
+                    <td>{{ data.libre }}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="paginatorleft">
+                <p-button
+                    type="button"
+                    icon="pi pi-plus"
+                    styleClass="p-button-text"
+                ></p-button>
+            </ng-template>
+            <ng-template pTemplate="paginatorright">
+                <p-button
+                    type="button"
+                    icon="pi pi-cloud"
+                    styleClass="p-button-text"
+                ></p-button>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+<div class="card flex">
+    <p-button label="DESCARGAR PDF" icon="pi pi-file-pdf" (click)="generatePdf()"></p-button>
+    <p-divider layout="vertical"></p-divider>
+    <p-button label="DESCARGAR WORD" icon="pi pi-file-word" (click)="generateWord()"></p-button>
+    <p-divider layout="vertical"></p-divider>
+    <p-button label="DESCARGAR EXCEL" icon="pi pi-file-excel" (click)="eventExport()" align="end"></p-button>
+    <p-divider layout="vertical"></p-divider>
+    <p-button label="EXCEL TOTAL" icon="pi pi-file-excel" styleClass="p-button-success" (click)="eventExportTotal()" align="end"></p-button>
+</div>
+<br/>
+<app-spinner [blocked]="isBlocking"></app-spinner>

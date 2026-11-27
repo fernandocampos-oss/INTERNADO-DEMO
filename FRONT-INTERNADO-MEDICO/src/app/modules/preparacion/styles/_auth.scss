@@ -1,0 +1,619 @@
+// Login Screen Styles
+.prep-shell-container.prep-shell-anonymous .prep-main-canvas,
+.prep-main-canvas:has(.prep-login-wrapper) {
+    margin: 0 auto;
+    padding: 0;
+}
+
+.prep-login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+}
+
+.prep-login-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(0, 80, 200, 0.08), 0 8px 10px -6px rgba(0, 80, 200, 0.04);
+    max-width: 440px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    box-sizing: border-box;
+}
+
+.prep-login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    .prep-login-logo {
+        height: 48px;
+        width: auto;
+        margin-bottom: 1.25rem;
+    }
+
+    .prep-login-title {
+        font-family: "Omnes-Bold", sans-serif;
+        font-size: 1.55rem;
+        color: $prep-primary;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .prep-login-subtitle {
+        font-family: "Omnes-SemiBold", sans-serif;
+        font-size: 1.15rem;
+        color: $prep-text-main;
+        margin-top: 0.35rem;
+        font-weight: 700;
+    }
+
+    .prep-login-desc {
+        font-size: 0.88rem;
+        color: $prep-text-muted;
+        margin-top: 0.5rem;
+    }
+}
+
+.prep-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.prep-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #334155;
+    }
+}
+
+.prep-input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    .prep-input-icon {
+        position: absolute;
+        left: 0.85rem;
+        color: #94a3b8;
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+    .prep-input {
+        padding-left: 2.5rem !important;
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        height: 2.75rem;
+        box-sizing: border-box;
+        transition: all 0.15s ease;
+
+        &:focus {
+            border-color: $prep-primary;
+            box-shadow: 0 0 0 3px rgba(0, 119, 200, 0.15);
+            outline: none;
+        }
+    }
+}
+
+.prep-field-checkbox {
+    margin: -0.25rem 0 0.25rem 0;
+
+    .prep-checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        cursor: pointer;
+        user-select: none;
+        font-size: 0.88rem;
+        color: #334155;
+        line-height: 1.4;
+
+        .prep-checkbox {
+            margin: 0;
+            width: 1.15rem;
+            height: 1.15rem;
+            cursor: pointer;
+            accent-color: $prep-primary;
+            flex-shrink: 0;
+        }
+
+        .prep-checkbox-text {
+            flex: 1;
+        }
+
+        .prep-link-inline {
+            background: none;
+            border: none;
+            padding: 0;
+            color: $prep-primary;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: inherit;
+            display: inline;
+            line-height: inherit;
+
+            &:hover {
+                color: darken($prep-primary, 10%);
+            }
+        }
+    }
+}
+
+.prep-confidencialidad-modal {
+    max-width: 580px;
+    width: 90vw;
+}
+
+.prep-btn-block {
+    width: 100%;
+    height: $prep-control-height;
+    font-size: 0.95rem;
+    border-radius: $prep-control-radius;
+    margin-top: 0.5rem;
+}
+
+.prep-login-footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+
+// ==============================================================================
+// REDISEÑO: PANTALLA CAMBIAR CONTRASEÑA
+// ==============================================================================
+.prep-password-page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    .prep-password-card {
+        max-width: 860px;
+        margin: 1.5rem auto;
+        padding: 2rem 2.25rem;
+
+        @media (max-width: 768px) {
+            padding: 1.5rem 1.25rem;
+        }
+
+        .prep-password-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+
+            .prep-security-icon-circle {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+
+                .prep-security-icon {
+                    font-size: 1.2rem;
+                    color: #0077c8;
+                }
+            }
+
+            .prep-security-title {
+                font-family: "Omnes-SemiBold", sans-serif;
+                font-size: 1.15rem;
+                font-weight: 700;
+                color: #0f172a;
+                margin: 0 0 0.2rem 0;
+            }
+
+            .prep-security-subtitle {
+                font-size: 0.85rem;
+                color: #64748b;
+                margin: 0;
+                line-height: 1.35;
+            }
+        }
+
+        .prep-banner {
+            margin: 0 0 1.25rem 0;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+
+            .prep-banner-icon {
+                flex: 0 0 1.25rem;
+                width: 1.25rem;
+                height: 1.25rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                line-height: 1;
+                margin-top: 0;
+            }
+
+            span {
+                font-size: 0.88rem;
+                line-height: 1.4;
+            }
+
+            .prep-password-banner-text {
+                display: inline-block;
+                font-size: 0.88rem;
+                line-height: 1.4;
+                transform: translateY(3px);
+            }
+        }
+
+        .prep-password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-top: 0;
+            max-width: 100%;
+
+            .prep-divider {
+                margin: 0;
+                border: none;
+                height: 1px;
+                background: $prep-border;
+            }
+
+            .prep-form-section {
+                display: flex;
+                flex-direction: column;
+                gap: 0.85rem;
+                background: transparent;
+                border: none;
+                padding: 0;
+
+                .prep-section-heading {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    margin-bottom: 0.15rem;
+
+                    .prep-section-tag {
+                        width: 22px;
+                        height: 22px;
+                        flex: 0 0 22px;
+                        border-radius: 50%;
+                        background: $prep-primary;
+                        color: #ffffff;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        box-sizing: border-box;
+
+                        .prep-section-tag-text {
+                            display: block;
+                            font-size: 0.72rem;
+                            font-weight: 700;
+                            line-height: 1;
+                            text-align: center;
+                            transform: translateY(1px);
+                        }
+                    }
+
+                    .prep-section-label {
+                        font-size: 0.88rem;
+                        font-weight: 700;
+                        color: #1e293b;
+                        text-transform: uppercase;
+                        letter-spacing: 0.04em;
+                    }
+                }
+
+                .prep-field-group {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.4rem;
+
+                    label {
+                        font-size: 0.88rem;
+                        font-weight: 600;
+                        color: #334155;
+                    }
+
+                    &.prep-field-current {
+                        max-width: 420px;
+
+                        @media (max-width: 768px) {
+                            max-width: 100%;
+                        }
+                    }
+                }
+
+                // Grid responsivo en Sección B: 2 columnas en desktop, 1 columna en móvil
+                .prep-new-pwd-grid {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+                    gap: 1.75rem;
+                    align-items: start;
+
+                    @media (max-width: 768px) {
+                        grid-template-columns: 1fr;
+                        gap: 1rem;
+                    }
+
+                    .prep-new-pwd-fields {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.85rem;
+                    }
+
+                    .prep-new-pwd-aside {
+                        display: flex;
+                        flex-direction: column;
+                        // Match the label's 0.88rem font, inherited 1.5 line-height and 0.4rem field gap.
+                        padding-top: calc(0.88rem * 1.5 + 0.4rem);
+
+                        @media (max-width: 768px) {
+                            padding-top: 0;
+                        }
+                    }
+                }
+            }
+        }
+
+        .prep-password-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+
+            .prep-input-leading-icon {
+                position: absolute;
+                left: 0.85rem;
+                color: #94a3b8;
+                font-size: 0.95rem;
+                pointer-events: none;
+            }
+
+            .prep-password-input {
+                width: 100%;
+                height: $prep-control-height;
+                padding: 0 2.5rem 0 2.4rem;
+                border: 1px solid $prep-border-input;
+                border-radius: $prep-control-radius;
+                background-color: #ffffff;
+                color: #0f172a;
+                font-size: 0.95rem;
+                font-family: inherit;
+                box-sizing: border-box;
+                transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+                // Ocultar botón nativo de revelado de contraseña en Microsoft Edge / Chromium sobre Windows
+                // La aplicación ya cuenta con su propio control .prep-password-toggle-btn
+                &::-ms-reveal,
+                &::-ms-clear {
+                    display: none;
+                }
+
+                &:focus {
+                    outline: none;
+                    border-color: $prep-primary;
+                    box-shadow: 0 0 0 3px rgba(0, 119, 200, 0.15);
+                }
+
+                &::placeholder {
+                    color: #94a3b8;
+                    font-size: 0.88rem;
+                }
+            }
+
+            .prep-password-toggle-btn {
+                position: absolute;
+                right: 0.25rem;
+                background: transparent;
+                border: none;
+                width: 2rem;
+                height: 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #64748b;
+                border-radius: $prep-control-radius;
+                cursor: pointer;
+                transition: color 0.15s ease, background-color 0.15s ease;
+
+                &:hover {
+                    color: #0f172a;
+                    background-color: #f1f5f9;
+                }
+
+                &:focus {
+                    outline: 2px solid $prep-primary;
+                    outline-offset: 1px;
+                }
+
+                i {
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .prep-password-requirements-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            margin-top: 0;
+
+            @media (max-width: 768px) {
+                margin-top: 0.25rem;
+            }
+
+            .prep-requirements-header {
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: #475569;
+                margin-bottom: 0.5rem;
+
+                i {
+                    color: #0077c8;
+                }
+            }
+
+            .prep-requirements-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+
+                .prep-req-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.82rem;
+                    color: #64748b;
+                    transition: color 0.15s ease;
+
+                    i {
+                        font-size: 0.85rem;
+                        color: #94a3b8;
+                    }
+
+                    &.req-met {
+                        color: #15803d;
+                        font-weight: 600;
+
+                        i {
+                            color: #16a34a;
+                        }
+                    }
+
+                    &.req-unmet {
+                        color: #b91c1c;
+
+                        i {
+                            color: #dc2626;
+                        }
+                    }
+                }
+            }
+
+            .prep-requirements-footnote {
+                font-size: 0.75rem;
+                color: #94a3b8;
+                margin: 0.5rem 0 0 0;
+                font-style: italic;
+            }
+        }
+
+        .prep-match-feedback {
+            margin-top: 0.15rem;
+
+            .prep-match-msg {
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                font-size: 0.85rem;
+                font-weight: 600;
+                padding: 0.4rem 0.65rem;
+                border-radius: 6px;
+
+                &.match-success {
+                    color: #15803d;
+                    background: #dcfce7;
+                    border: 1px solid #bbf7d0;
+
+                    i {
+                        color: #16a34a;
+                    }
+                }
+
+                &.match-error {
+                    color: #b91c1c;
+                    background: #fee2e2;
+                    border: 1px solid #fecaca;
+
+                    i {
+                        color: #dc2626;
+                    }
+                }
+            }
+        }
+
+        .prep-form-submit-section {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+
+            .prep-submit-actions-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.25rem;
+
+                @media (max-width: 768px) {
+                    flex-direction: column-reverse;
+                    align-items: stretch;
+                    gap: 0.75rem;
+                }
+            }
+
+            .prep-submit-helper-text {
+                font-size: 0.82rem;
+                color: #64748b;
+                text-align: left;
+                margin: 0;
+                line-height: 1.4;
+
+                @media (max-width: 768px) {
+                    text-align: center;
+                }
+            }
+
+            .prep-btn-submit {
+                height: $prep-control-height;
+                min-width: 180px;
+                padding: 0 1.5rem;
+                font-size: 0.92rem;
+                font-weight: 600;
+                border-radius: $prep-control-radius;
+                white-space: nowrap;
+                flex-shrink: 0;
+
+                @media (max-width: 768px) {
+                    width: 100%;
+                }
+            }
+
+            .prep-disabled-reason {
+                font-size: 0.8rem;
+                color: #b45309;
+                background: #fef3c7;
+                border: 1px solid #fde68a;
+                border-radius: 6px;
+                padding: 0.4rem 0.75rem;
+                text-align: center;
+            }
+        }
+    }
+}

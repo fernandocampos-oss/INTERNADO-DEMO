@@ -1,0 +1,95 @@
+// Small tablets and large smartphones (landscape view)
+$screen-sm-min: 480px;
+
+// Small tablets (portrait view)
+$screen-md-min: 768px;
+
+// Tablets and small desktops
+$screen-lg-min: 1024px;
+
+// Large tablets and desktops
+$screen-xl-min: 1300px;
+
+// Large tablets and desktops
+$screen-xxl-min: 1600px;
+
+// Full HD displays
+$screen-xxxl-min: 1920px;
+
+// 2K/4K displays
+$screen-4k-min: 2560px;
+
+// 4K UHD displays
+$screen-ultra-min: 3840px;
+
+// Huge presentation displays
+$screen-huge-min: 4800px;
+
+// Small devices
+@mixin sm {
+    @media (min-width: #{$screen-sm-min}) {
+        @content;
+    }
+}
+
+// Medium devices
+@mixin md {
+    @media (min-width: #{$screen-md-min}) {
+        @content;
+    }
+}
+
+// Large devices
+@mixin lg {
+    @media (min-width: #{$screen-lg-min}) {
+        @content;
+    }
+}
+
+// Extra large devices
+@mixin xl {
+    @media (min-width: #{$screen-xl-min}) {
+        @content;
+    }
+}
+
+// Extra large devices
+@mixin xxl {
+    @media (min-width: #{$screen-xxl-min}) {
+        @content;
+    }
+}
+
+// Full HD displays
+@mixin xxxl {
+    @media (min-width: #{$screen-xxxl-min}) {
+        @content;
+    }
+}
+
+// 2K/4K displays
+@mixin fk {
+    @media (min-width: #{$screen-4k-min}) {
+        @content;
+    }
+}
+
+// 4K UHD displays
+@mixin ultra {
+    @media (min-width: #{$screen-ultra-min}) {
+        @content;
+    }
+}
+
+// Huge presentation displays
+@mixin huge {
+    @media (min-width: #{$screen-huge-min}) {
+        @content;
+    }
+}
+
+@mixin rwd($screen) {
+    @media (min-width: $screen+'px') {
+        @content;
+    }
+}

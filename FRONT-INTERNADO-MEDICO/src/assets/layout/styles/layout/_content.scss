@@ -1,0 +1,17 @@
+@import "src/assets/base/breakpoints";
+
+.layout-content-wrapper {
+    padding: 2rem;
+
+    @media (max-width: 1024px) {
+        padding: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+        padding: 1rem;
+    }
+
+    @media (max-width: 480px) {
+        padding: 0.75rem;
+    }
+}

@@ -1,0 +1,212 @@
+@import "src/assets/base/breakpoints";
+
+// Tablas lado a lado responsive
+.tables-grid {
+    display: grid;
+    grid-template-columns: 60% 40%;  // Tabla izquierda 60%, derecha 40%
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    @media (max-width: 1400px) {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .table-left,
+    .table-right {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    @include xxxl {
+        gap: 1.5rem;
+    }
+
+    @include fk {
+        gap: 2rem;
+    }
+
+    @include ultra {
+        gap: 2.5rem;
+    }
+
+    @include huge {
+        gap: 3rem;
+    }
+}
+
+// Tabla izquierda - Columna Adjudicar más grande
+.table-left {
+    ::ng-deep {
+        .p-datatable-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        th:nth-child(6),
+        td:nth-child(6) {
+            width: 20% !important;
+            min-width: 200px !important;
+            max-width: 800px !important;
+
+            .campo-formulario {
+                width: 100%;
+
+                select {
+                    width: 100% !important;
+                }
+            }
+        }
+    }
+}
+
+// Tabla derecha - Columna Ipress con texto en 2 filas
+.table-right {
+    ::ng-deep {
+        .p-datatable-wrapper {
+            overflow-x: hidden !important;
+        }
+
+        th:nth-child(3),
+        td:nth-child(3) {
+            white-space: normal !important;
+            word-wrap: break-word !important;
+            max-width: 150px;
+        }
+
+        // Fila sin vacantes disponibles
+        tr.sin-vacantes {
+            background-color: #ffebee !important;
+            
+            td {
+                background-color: #ffebee !important;
+                color: #c62828 !important;
+                font-weight: 500;
+            }
+
+            &:hover td {
+                background-color: #ffcdd2 !important;
+            }
+        }
+    }
+}
+
+.div-select {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+        gap: 0.5rem;
+    }
+}
+.label-button {
+    cursor: pointer;
+    border: 1px solid rgb(99, 131, 230);
+    background: rgb(85, 123, 238);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    border-radius: 5px;
+    height: 45px;
+    font-size: 1rem;
+    padding: 0 1rem;
+    text-align: center;
+
+    @media (max-width: 768px) {
+        font-size: 0.95rem;
+        height: 42px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.85rem;
+        height: 40px;
+        padding: 0 0.5rem;
+    }
+}
+.div-btn-seguimiento {
+    display: flex;
+    justify-content: end;
+    margin-bottom: 1rem;
+}
+.div-span-alternativa {
+    margin-bottom: 1rem;
+    text-indent: 11px;
+    span {
+        margin-right: 1rem;
+    }
+}
+.div-cantidad-select {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+
+    @media (max-width: 768px) {
+        font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.95rem;
+    }
+}
+
+
+
+
+.campo-formulario select {
+    position: relative;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: #fcfcfd;
+    color: #070707;
+    border: 2px solid #5758BB;
+    transition: all 0.3s ease-in-out;
+    width: 100%;
+
+    @media (max-width: 768px) {
+        font-size: 0.95rem;
+        padding: 8px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.9rem;
+        padding: 7px;
+    }
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+    outline: none;
+    border-color: #05c7f2;
+    box-shadow: 0 0 10px #05c7f2;
+}
+
+.campo-formulario input:hover,
+.campo-formulario select:hover,
+.campo-formulario button:hover {
+    border-color: #FFF;
+}
+
+
+
+
+.select-estilizado {
+    position: relative;
+}
+
+.select-estilizado:after {
+    content: '▼';
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    color: #FFF;
+    pointer-events: none;
+}

@@ -1,0 +1,38 @@
+<div class="layout-topbar">
+    <div class="topbar-start">
+        <!-- <button #menubutton type="button" class="topbar-menubutton p-link p-trigger" (click)="onMenuButtonClick()">
+            <i class="pi pi-bars"></i>
+        </button> -->
+        <b>{{title}}</b>
+        <!-- <app-breadcrumb class="topbar-breadcrumb"></app-breadcrumb> -->
+    </div>
+
+    <div class="topbar-end">
+        <ul class="topbar-menu">
+            <!-- <li class="topbar-search">
+                <span class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input type="text" pInputText placeholder="Buscar" class="w-12rem sm:w-full">
+                </span>
+            </li> -->
+            <li class="topbar-profile">
+                <button
+                    type="button"
+                    class="p-link"
+                    (click)="onProfileButtonClick()"
+                >
+                    <p-avatar
+                        image="assets/images/other/avatar.png"
+                        styleClass="mr-2"
+                        [style]="{
+                            'background-color': '#2196F3',
+                            color: '#ffffff'
+                        }"
+                        shape="circle"
+                    ></p-avatar>
+                    <!-- <p-avatar [label]="avatar" styleClass="mr-2" [style]="{'background-color':'#2196F3', 'color': '#ffffff'}" shape="circle"></p-avatar> -->
+                </button>
+            </li>
+        </ul>
+    </div>
+</div>

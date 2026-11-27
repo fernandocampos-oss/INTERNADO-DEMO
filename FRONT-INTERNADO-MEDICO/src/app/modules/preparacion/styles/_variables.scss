@@ -1,0 +1,52 @@
+// ==============================================================================
+// SISTEMA VISUAL: MÓDULO PREPARACIÓN DEL EXAMEN DE INTERNADO MÉDICO (ESSALUD)
+// ==============================================================================
+
+// Variables institucionales
+$prep-primary: #0077c8;
+$prep-primary-dark: #0050c8;
+$prep-primary-hover: #1b82c9;
+$prep-primary-gradient: linear-gradient(135deg, #0082d2 0%, #0050c8 100%);
+$prep-primary-gradient-active: linear-gradient(135deg, #198ad0 0%, #1e62c7 100%);
+
+$prep-surface: #ffffff;
+$prep-bg: #f8fafc;
+$prep-border: #e2e8f0;
+$prep-border-light: #f1f5f9;
+$prep-text-main: #0f172a;
+$prep-text-body: #334155;
+$prep-text-muted: #64748b;
+$prep-text-light: #94a3b8;
+
+$prep-success: #15803d;
+$prep-success-bg: #dcfce7;
+$prep-success-border: #bbf7d0;
+
+$prep-warning: #b45309;
+$prep-warning-bg: #fef3c7;
+$prep-warning-border: #fde68a;
+
+$prep-danger: #b91c1c;
+$prep-danger-bg: #fee2e2;
+$prep-danger-border: #fecaca;
+
+$prep-info: #0369a1;
+$prep-info-bg: #e0f2fe;
+$prep-info-border: #bae6fd;
+
+$prep-purple: #7e22ce;
+$prep-purple-bg: #f3e8ff;
+$prep-purple-border: #e9d5ff;
+
+// Layout container
+$prep-container-max-width: 1440px;
+
+// Component & visual tokens
+$prep-control-height: 38px;
+$prep-control-radius: 6px;
+$prep-card-radius: 12px;
+$prep-border-input: #cbd5e1;
+$prep-card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+$prep-spacing-lg: 1.5rem;
+$prep-spacing-md: 1rem;
+$prep-spacing-sm: 0.5rem;

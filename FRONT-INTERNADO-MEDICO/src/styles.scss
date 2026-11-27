@@ -1,0 +1,615 @@
+/* You can add global styles to this file, and also import other style files */
+$gutter: 1rem; //for primeflex grid system
+
+/* Layout */
+@import "assets/layout/styles/layout/layout.scss";
+
+/* PrimeNG */
+@import "../node_modules/primeng/resources/primeng.min.css";
+@import "../node_modules/primeflex/primeflex.scss";
+@import "../node_modules/primeicons/primeicons.css";
+
+/* Code Highlight */
+@import "../node_modules/prismjs/themes/prism-coy.css";
+
+/* Quill Text Editor for p-editor */
+@import "../node_modules/quill/dist/quill.core.css";
+@import "../node_modules/quill/dist/quill.snow.css";
+
+/* Demos */
+@import "assets/demo/styles/flags/flags.css";
+@import "assets/demo/styles/badges.scss";
+
+/* Documentation */
+@import "assets/demo/documentation.scss";
+
+/* Base */
+@import "assets/base/breakpoints";
+@import "assets/base/colors";
+
+/* Fonts */
+
+@font-face {
+    font-family: "Omnes";
+    src: local("Omnes"),
+        url("assets/fonts/Omnes/Omnes-Regular.otf") format("truetype");
+}
+
+@font-face {
+    font-family: "Omnes-Medium";
+    src: local("Omnes-Medium"),
+        url("assets/fonts/Omnes/OmnesMedium.otf") format("truetype");
+}
+
+@font-face {
+    font-family: "Omnes-SemiBold";
+    src: local("Omnes-SemiBold"),
+        url("assets/fonts/Omnes/OmnesSemiBold.otf") format("truetype");
+}
+
+@font-face {
+    font-family: "Omnes-Bold";
+    src: local("Omnes-Bold"),
+        url("assets/fonts/Omnes/Omnes-Bold.otf") format("truetype");
+}
+
+@font-face {
+    font-family: "Omnes-Light";
+    src: local("Omnes-Light"),
+        url("assets/fonts/Omnes/OmnesLight.otf") format("truetype");
+}
+
+/* Customs */
+textarea[readonly],
+input[readonly] {
+    background-color: #f1f5f9;
+}
+
+.text-darkblue {
+    color: darkblue !important;
+}
+
+.text-darkblue-2 {
+    color: #0e2c9a;
+}
+
+.text-blue {
+    color: var(--root-menuitem-text-color) !important;
+}
+
+.home-background {
+    background-color: #094698;
+    //background-image: url("assets/images/background/home_background.png");
+    background-image: url("assets/images/background/web_examen_internado.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    overflow: hidden;
+
+    @media (max-width: 768px) {
+        background-size: cover;
+        background-position: center center;
+    }
+}
+
+.home-background-evento {
+    background-color: #094698;
+    background-image: url("assets/images/background/home_background_evento.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.tv-background {
+    background-color: #094698;
+    background-image: url("assets/images/background/tv_background.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.tv-background-evento {
+    background-color: #094698;
+    background-image: url("assets/images/background/home_background_evento.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.unselectable {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -o-user-select: none;
+    user-select: none;
+}
+
+.cursor-hand {
+    cursor: pointer;
+}
+
+.h-100 {
+    height: 100%;
+}
+
+.ga-primary-color {
+    color: $gaPrimaryColor;
+}
+
+/*html, body {
+    min-height: 100vh;
+    height: auto;
+    margin: 0;
+}*/
+
+.ga-marcacion {
+    padding: 1rem 1rem;
+    max-width: 100%;
+
+    @include sm {
+        padding: 1.5rem 2.5rem;
+    }
+
+    @include md {
+        padding: 2rem 3.5rem;
+    }
+
+    @include lg {
+        padding: 2.5rem 4.5rem;
+    }
+
+    @include xl {
+        padding: 3rem 5rem;
+    }
+}
+
+.text-link {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+        color: #0056b3;
+    }
+}
+
+.btn-confirm-lg {
+    font-family: "Omnes-SemiBold", sans-serif !important;
+    padding: 14px 26px !important;
+    font-size: 24px !important;
+
+    @media (max-width: 768px) {
+        font-size: 18px !important;
+        padding: 12px 20px !important;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 16px !important;
+        padding: 10px 18px !important;
+    }
+}
+
+.w-full-dropdown {
+    .p-dropdown {
+        width: 100% !important;
+    }
+}
+
+html,
+body {
+    height: 100%;
+}
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+.swal2-title {
+    font-size: 1.475em !important;
+
+    @media (max-width: 768px) {
+        font-size: 1.25em !important;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 1.1em !important;
+    }
+}
+div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm {
+    font-size: 1.15em !important;
+
+    @media (max-width: 768px) {
+        font-size: 1em !important;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.95em !important;
+    }
+}
+div:where(.swal2-container) button:where(.swal2-styled).swal2-deny {
+    font-size: 1.15em !important;
+
+    @media (max-width: 768px) {
+        font-size: 1em !important;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.95em !important;
+    }
+}
+.p-checkbox-label {
+    cursor: pointer;
+    line-height: 1.5rem !important;
+}
+
+/* Responsive PrimeNG Components */
+
+// Cards responsive
+p-card {
+    .p-card {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+// TabView responsive
+.p-tabview {
+    .p-tabview-nav {
+        flex-wrap: wrap;
+
+        @media (max-width: 768px) {
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 0.9rem;
+        }
+    }
+
+    .p-tabview-title {
+        @media (max-width: 768px) {
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 0.85rem;
+        }
+    }
+}
+
+// Buttons responsive
+.p-button {
+    @media (max-width: 768px) {
+        font-size: 0.95rem;
+        padding: 0.6rem 1rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.85rem;
+    }
+}
+
+// Table responsive
+.p-datatable {
+    .p-datatable-wrapper {
+        overflow-x: auto;
+    }
+
+    .p-datatable-thead > tr > th {
+        @media (max-width: 768px) {
+            font-size: 0.9rem;
+            padding: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 0.85rem;
+            padding: 0.5rem;
+        }
+    }
+
+    .p-datatable-tbody > tr > td {
+        @media (max-width: 768px) {
+            font-size: 0.9rem;
+            padding: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 0.85rem;
+            padding: 0.5rem;
+        }
+    }
+}
+
+// Dialog responsive
+.p-dialog {
+    @media (max-width: 960px) {
+        width: 90vw !important;
+        max-width: 90vw;
+    }
+
+    @media (max-width: 640px) {
+        width: 95vw !important;
+        max-width: 95vw;
+    }
+
+    .p-dialog-header {
+        @media (max-width: 768px) {
+            font-size: 1.1rem;
+            padding: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 1rem;
+            padding: 0.85rem;
+        }
+    }
+
+    .p-dialog-content {
+        @media (max-width: 768px) {
+            padding: 1rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 480px) {
+            padding: 0.75rem;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+// TreeSelect responsive
+.p-treeselect {
+    @media (max-width: 768px) {
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.9rem;
+    }
+}
+
+// Dropdown responsive
+.p-dropdown {
+    @media (max-width: 768px) {
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.9rem;
+    }
+}
+
+// Paginator responsive
+.p-paginator {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    @media (max-width: 768px) {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.85rem;
+        padding: 0.4rem;
+
+        .p-paginator-current {
+            display: none;
+        }
+    }
+}
+
+// InputText responsive
+.p-inputtext {
+    @media (max-width: 768px) {
+        font-size: 0.95rem;
+        padding: 0.65rem;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+}
+
+/* Logos and Images Responsive */
+.app-logo-normal {
+    max-width: 100%;
+    height: auto;
+
+    @media (max-width: 768px) {
+        max-width: 120px;
+    }
+
+    @media (max-width: 480px) {
+        max-width: 100px;
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+// Avatar responsive
+.p-avatar {
+    @media (max-width: 768px) {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1rem;
+    }
+
+    @media (max-width: 480px) {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Ultra Large Displays (1920px - 4800px+) */
+
+// Pantallas Full HD (1920px+)
+@media screen and (min-width: 1920px) {
+    html {
+        font-size: 16px;
+    }
+
+    .p-card .p-card-title {
+        font-size: 1.5rem;
+    }
+
+    .p-tabview .p-tabview-title {
+        font-size: 1.1rem;
+    }
+
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.75rem; }
+}
+
+// Pantallas 2K/4K (2560px+)
+@media screen and (min-width: 2560px) {
+    html {
+        font-size: 18px;
+    }
+
+    .p-card .p-card-title {
+        font-size: 1.75rem;
+    }
+
+    .p-button {
+        font-size: 1.1rem;
+        padding: 0.85rem 1.5rem;
+    }
+
+    .p-tabview .p-tabview-title {
+        font-size: 1.25rem;
+    }
+
+    .p-datatable .p-datatable-thead > tr > th {
+        font-size: 1.1rem;
+        padding: 1.25rem;
+    }
+
+    .p-datatable .p-datatable-tbody > tr > td {
+        font-size: 1.05rem;
+        padding: 1.25rem;
+    }
+
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.5rem; }
+    h3 { font-size: 2rem; }
+}
+
+// Pantallas 4K UHD (3840px+)
+@media screen and (min-width: 3840px) {
+    html {
+        font-size: 20px;
+    }
+
+    .p-card {
+        .p-card-title {
+            font-size: 2rem;
+        }
+
+        .p-card-content {
+            font-size: 1.15rem;
+        }
+    }
+
+    .p-button {
+        font-size: 1.25rem;
+        padding: 1rem 1.75rem;
+    }
+
+    .p-tabview .p-tabview-title {
+        font-size: 1.4rem;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .p-datatable .p-datatable-thead > tr > th {
+        font-size: 1.25rem;
+        padding: 1.5rem;
+    }
+
+    .p-datatable .p-datatable-tbody > tr > td {
+        font-size: 1.15rem;
+        padding: 1.5rem;
+    }
+
+    .p-inputtext {
+        font-size: 1.15rem;
+        padding: 1rem;
+    }
+
+    h1 { font-size: 3.5rem; }
+    h2 { font-size: 3rem; }
+    h3 { font-size: 2.5rem; }
+}
+
+// Pantallas enormes de presentación (4800px+)
+@media screen and (min-width: 4800px) {
+    html {
+        font-size: 24px;
+    }
+
+    .p-card {
+        .p-card-title {
+            font-size: 2.5rem;
+        }
+
+        .p-card-content {
+            font-size: 1.35rem;
+            line-height: 1.8;
+        }
+    }
+
+    .p-button {
+        font-size: 1.5rem;
+        padding: 1.25rem 2rem;
+    }
+
+    .p-tabview .p-tabview-title {
+        font-size: 1.65rem;
+        padding: 1.5rem 2rem;
+    }
+
+    .p-datatable .p-datatable-thead > tr > th {
+        font-size: 1.5rem;
+        padding: 2rem;
+    }
+
+    .p-datatable .p-datatable-tbody > tr > td {
+        font-size: 1.35rem;
+        padding: 2rem;
+    }
+
+    .p-inputtext {
+        font-size: 1.35rem;
+        padding: 1.25rem;
+    }
+
+    .p-dialog .p-dialog-header {
+        font-size: 1.75rem;
+        padding: 1.75rem;
+    }
+
+    .p-dialog .p-dialog-content {
+        font-size: 1.25rem;
+        padding: 1.75rem;
+    }
+
+    h1 { font-size: 4.5rem; }
+    h2 { font-size: 3.75rem; }
+    h3 { font-size: 3rem; }
+    h4 { font-size: 2.5rem; }
+}
+
+/* Preparacion del Examen de Internado Medico Module Styles */
+@import "src/app/modules/preparacion/preparacion.theme.scss";

@@ -1,0 +1,176 @@
+<p-card header="Administrador">
+    <p-tabView>
+        <p-tabPanel header="Subir Preguntas" *ngIf="rol == '1'">
+            <div class="div-select">
+                <p-treeSelect
+                    containerStyleClass="w-full"
+                    [(ngModel)]="selectedUniversidad"
+                    [options]="universidades"
+                    placeholder="Seleccionar universidad"
+                    appendTo="body"
+                    [scrollHeight]="'400px'"
+                ></p-treeSelect>
+                <p-treeSelect
+                    containerStyleClass="w-full"
+                    [(ngModel)]="selectedEspecialidad"
+                    [options]="especialidades"
+                    placeholder="Seleccionar especialidad"
+                    appendTo="body"
+                    [scrollHeight]="'400px'"
+                ></p-treeSelect>
+                <label
+                    for="upload-file"
+                    [style.cursor]="'pointer'"
+                    class="label-button"
+                >
+                    <input
+                        type="file"
+                        id="upload-file"
+                        [style.display]="'none'"
+                        (change)="onUpload($event)"
+                        accept=".xlsx"
+                    />
+                    Mostrar datos del archivo excel
+                </label>
+
+                <button
+                    pButton
+                    pRipple
+                    label="Guardar preguntas"
+                    class="p-button-success"
+                    (click)="guardarPreguntas()"
+                    [disabled]="
+                        !excelDatos ||
+                        !selectedUniversidad ||
+                        !selectedEspecialidad
+                    "
+                ></button>
+                <button
+                    pButton
+                    pRipple
+                    label="Eliminar preguntas"
+                    class="p-button-danger"
+                    (click)="eliminarPreguntas()"
+                ></button>
+            </div>
+            <div style="margin-top: 1rem">
+                <p-table
+                    [value]="excelDatos"
+                    [paginator]="true"
+                    [rows]="10"
+                    [showCurrentPageReport]="true"
+                    [tableStyle]="{ 'min-width': '50rem' }"
+                    [scrollable]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                    [rowsPerPageOptions]="[10, 25, 50]"
+                    [responsiveLayout]="'scroll'"
+                >
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>N°</th>
+                            <th>Pregunta</th>
+                            <th>Alternativa</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-excelDatos>
+                        <tr>
+                            <td>{{ excelDatos.numero_pregunta }}</td>
+                            <td>{{ excelDatos.pregunta }}</td>
+                            <td>{{ excelDatos.alternativa }}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="paginatorleft">
+                        <p-button
+                            type="button"
+                            icon="pi pi-plus"
+                            styleClass="p-button-text"
+                        ></p-button>
+                    </ng-template>
+                    <ng-template pTemplate="paginatorright">
+                        <p-button
+                            type="button"
+                            icon="pi pi-cloud"
+                            styleClass="p-button-text"
+                        ></p-button>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Seguimiento" *ngIf="rol == '1'">
+            <div class="div-btn-seguimiento">
+                <button
+                    pButton
+                    pRipple
+                    label="Descargar PDF"
+                    class="p-button-primary"
+                    (click)="descargarPdf(false)"
+                    [disabled]="datosPreguntasPorNros.length === 0"
+                ></button>
+                <button
+                    pButton
+                    pRipple
+                    label="Descargar PDF (orden aleatorio)"
+                    class="p-button-secondary"
+                    (click)="descargarPdf(true)"
+                    [disabled]="datosPreguntasPorNros.length === 0"
+                ></button>
+            </div>
+            <div>
+                <p-table
+                    [value]="usuarioInternoDatos"
+                    [paginator]="true"
+                    [rows]="10"
+                    [showCurrentPageReport]="true"
+                    [tableStyle]="{ 'min-width': '50rem' }"
+                    [scrollable]="true"
+                    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+                    [rowsPerPageOptions]="[10, 25, 50]"
+                    [responsiveLayout]="'scroll'"
+                >
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th>Cod. Usuario</th>
+                            <th>Médico</th>
+                            <th>Especialidad</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-usuarioInternoDatos>
+                        <tr>
+                            <td>{{ usuarioInternoDatos.username }}</td>
+                            <td>{{ usuarioInternoDatos.nombresApellidos }}</td>
+                            <td>
+                                {{
+                                    usuarioInternoDatos.descripcionEspecialidad
+                                }}
+                            </td>
+                            <td>{{ usuarioInternoDatos.horaInicio }}</td>
+                            <td>{{ usuarioInternoDatos.horaFin }}</td>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="paginatorleft">
+                        <p-button
+                            type="button"
+                            icon="pi pi-plus"
+                            styleClass="p-button-text"
+                        ></p-button>
+                    </ng-template>
+                    <ng-template pTemplate="paginatorright">
+                        <p-button
+                            type="button"
+                            icon="pi pi-cloud"
+                            styleClass="p-button-text"
+                        ></p-button>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-tabPanel>
+        <p-tabPanel header="Adjudicación">
+            <app-award></app-award>
+        </p-tabPanel>
+    </p-tabView>
+</p-card>
+<br />
+
+<app-spinner [blocked]="isBlocking"></app-spinner>
